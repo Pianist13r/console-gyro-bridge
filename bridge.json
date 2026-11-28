@@ -1,0 +1,94 @@
+{
+  "name": "console-gyro",
+  "program_id": "0x4200000000475952",
+  "program_id_range_min": "0x4200000000475952",
+  "program_id_range_max": "0x4200000000475952",
+  "main_thread_stack_size": "0x8000",
+  "main_thread_priority": 44,
+  "default_cpu_id": 3,
+  "version": "0",
+  "is_retail": true,
+  "pool_partition": 2,
+  "is_64_bit": true,
+  "signature_key_generation": 0,
+  "address_space_type": 1,
+  "optimize_memory_allocation": false,
+  "disable_device_address_space_merge": true,
+  "system_resource_size": "0",
+  "filesystem_access": {
+    "permissions": "0xffffffffffffffff"
+  },
+  "service_access": [
+    "sm:",
+    "set:sys",
+    "fsp-srv",
+    "hid"
+  ],
+  "service_host": [
+    "hid"
+  ],
+  "kernel_capabilities": [
+    {
+      "type": "kernel_flags",
+      "value": {
+        "highest_thread_priority": 63,
+        "lowest_thread_priority": 24,
+        "lowest_cpu_id": 3,
+        "highest_cpu_id": 3
+      }
+    },
+    {
+      "type": "syscalls",
+      "value": {
+        "SetHeapSize": "0x01",
+        "SetMemoryPermission": "0x02",
+        "SetMemoryAttribute": "0x03",
+        "MapMemory": "0x04",
+        "UnmapMemory": "0x05",
+        "QueryMemory": "0x06",
+        "ExitProcess": "0x07",
+        "CreateThread": "0x08",
+        "StartThread": "0x09",
+        "ExitThread": "0x0a",
+        "SleepThread": "0x0b",
+        "GetThreadPriority": "0x0c",
+        "GetThreadCoreMask": "0x0e",
+        "MapSharedMemory": "0x13",
+        "UnmapSharedMemory": "0x14",
+        "CreateTransferMemory": "0x15",
+        "CloseHandle": "0x16",
+        "ResetSignal": "0x17",
+        "WaitSynchronization": "0x18",
+        "CancelSynchronization": "0x19",
+        "ArbitrateLock": "0x1a",
+        "ArbitrateUnlock": "0x1b",
+        "WaitProcessWideKeyAtomic": "0x1c",
+        "SignalProcessWideKey": "0x1d",
+        "GetSystemTick": "0x1e",
+        "ConnectToNamedPort": "0x1f",
+        "SendSyncRequest": "0x21",
+        "GetProcessId": "0x24",
+        "GetThreadId": "0x25",
+        "Break": "0x26",
+        "OutputDebugString": "0x27",
+        "ReturnFromException": "0x28",
+        "GetInfo": "0x29",
+        "CreateSession": "0x40",
+        "AcceptSession": "0x41",
+        "ReplyAndReceive": "0x43",
+        "CreateSharedMemory": "0x50",
+        "GetProcessList": "0x65"
+      }
+    },
+    {
+      "type": "min_kernel_version",
+      "value": "0x0030"
+    },
+    {
+      "type": "handle_table_size",
+      "value": 128
+    }
+  ],
+  "enable_alias_region_extra_size": false,
+  "prevent_code_reads": false
+}

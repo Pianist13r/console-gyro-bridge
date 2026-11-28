@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Console Gyro Bridge 0.6.9 · Установка</title>
+<style>
+*{box-sizing:border-box}html{background:#f4f5f1;color:#19231e}
+body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 3rem;font:1rem/1.55 Inter,"Segoe UI",Arial,sans-serif}
+h1{margin:0;font-size:clamp(1.9rem,6vw,3rem);line-height:1.08}h1 small{font-size:.46em;color:#4e6357;white-space:nowrap}
+h2{font-size:1.25rem;margin:1.8em 0 .4em}p{margin:.55em 0 1em}li{padding-left:.25em;margin:.6em 0}ol{padding-left:1.4em}
+code{font: .9em "Cascadia Mono",Consolas,monospace;background:#e6ebe5;border-radius:.25em;padding:.1em .25em;overflow-wrap:anywhere}
+a{color:#824017;overflow-wrap:anywhere}a.support{display:inline-block;background:#8b390a;color:#fff;padding:.65em 1em;border-radius:.45em;font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid #006f68;outline-offset:3px}hr{border:0;border-top:1px solid #b9c7bb;margin:2rem 0 1rem}
+</style>
+<main>
+<h1>Console Gyro Bridge <small>0.6.9</small></h1>
+<p>Гироскоп Nintendo Switch OLED для игры в портативном режиме с прикреплённым Hori Split Pad. Нужны уже установленная Atmosphère и игра с поддержкой управления движением. Модуль бесплатный.</p>
+{{SUPPORT_TOP}}
+<h2>Установка и обновление</h2>
+<ol>
+<li>Распакуйте ZIP на компьютере. Откройте SD через картридер при полностью выключенной консоли или через <strong>Hekate → Tools → USB Tools → SD Card</strong>. Если у вас уже настроена передача по FTP или MTP, можно использовать её для копирования файлов на SD.</li>
+<li>Если обновляете модуль, сохраните на компьютере копию его папки <code>atmosphere/contents/4200000000475952</code>. Скопируйте из архива только папку <code>atmosphere</code> в корень SD и выберите <strong>объединение папок</strong>. Если программа предлагает только замену всей папки, скопируйте два файла по путям ниже, создав недостающие папки.</li>
+<li>Проверьте оба файла от корня SD.<br><code>atmosphere/contents/4200000000475952/exefs.nsp</code><br><code>atmosphere/contents/4200000000475952/flags/boot2.flag</code><br>Второй файл должен быть пустым. Если ранее отключали модуль файлом <code>config/console-gyro-bridge/disabled</code>, удалите этот маркер для включения.</li>
+<li>Завершите передачу файлов, безопасно извлеките том и полностью перезагрузите консоль в Atmosphère. Если используете Hekate, выберите привычный пункт загрузки Atmosphère.</li>
+</ol>
+<h2>Проверка в игре</h2>
+<p>Включите управление движением в настройках игры. В Zelda: Breath of the Wild возьмите лук и наклоните консоль. Для проверки смены игр полностью закройте Zelda через HOME, откройте Super Mario Galaxy 2, проверьте движение, закройте Mario и снова проверьте лук в Zelda, в том числе спустя минуту.</p>
+<h2>Как отключить</h2>
+<p>Удалите только <code>atmosphere/contents/4200000000475952/flags/boot2.flag</code> и перезагрузитесь в Atmosphère. Для отката верните сохранённую папку модуля и снова перезагрузитесь. Журналы прежних версий можно оставить на карте.</p>
+<hr>
+<p>Исходники и лицензии входят в <code>Source.zip</code>. Текст лицензии проекта — в файле <code>LICENSE.txt</code>.</p>
+{{SUPPORT_BOTTOM}}
+</main></html>
