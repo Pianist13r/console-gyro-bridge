@@ -11,6 +11,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 ROOT = Path(__file__).resolve().parent
 MODULE = "atmosphere/contents/4200000000475952/"
 VERSION = "0.6.9"
+SUPPORT_URL = "https://t.me/ConsoleGyroBridge/2"
 
 
 def zip_bytes(entries):
@@ -46,17 +47,14 @@ def make_package(out_dir, url=None):
     sources = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in source_files}
     entries = {}
     guide = (ROOT / "distribution/install.html").read_text(encoding="utf-8")
-    top = bottom = ""
     if url:
         url = donation_page(url)
-        link = escape(url, quote=True)
-        top = (f'<p><a class="support" href="{link}">⭐ Поддержать звёздами в Telegram</a><br>'
-               'Откройте пост и нажмите платную реакцию ⭐ под ним.</p>')
-        bottom = f'<p>Поддержать разработку · <a href="{link}">Пост для звёзд в Telegram</a></p>'
-        entries["Поддержать проект — Telegram Stars.url"] = (
+        guide = guide.replace(SUPPORT_URL, escape(url, quote=True))
+        entries["Support — Поддержать (Telegram Stars).url"] = (
             "[InternetShortcut]\r\nURL=" + url + "\r\n").encode("utf-8")
-    entries["УСТАНОВКА.html"] = guide.replace("{{SUPPORT_TOP}}", top).replace(
-        "{{SUPPORT_BOTTOM}}", bottom).encode("utf-8")
+    else:
+        guide = re.sub(r"<p data-support>[^\n]*</p>\n", "", guide)
+    entries["INSTALL — УСТАНОВКА.html"] = guide.encode("utf-8")
     entries[MODULE + "exefs.nsp"] = (ROOT / "build/exefs.nsp").read_bytes()
     entries[MODULE + "flags/boot2.flag"] = b""
     entries["LICENSE.txt"] = sources["LICENSE"]

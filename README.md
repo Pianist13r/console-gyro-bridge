@@ -1,43 +1,49 @@
 # Console Gyro Bridge 0.6.9
 
-Use the Nintendo Switch console’s own gyroscope for motion controls in handheld mode, including with controllers that have no motion sensors.
+[English](#english) · [Русский](#русский)
 
-Модуль Atmosphère для управления движением с помощью гироскопа самой Nintendo Switch OLED. Поддерживаются контроллеры любой марки, которые Switch распознаёт в портативном режиме (Handheld). Когда игра запрашивает движение в портативном режиме, модуль передаёт показания датчика консоли, если у контроллера нет активного собственного потока. Обычные кнопки и стики сохраняют штатное поведение. Для возврата в Zelda BOTW модуль завершает свою регистрацию датчика перед передачей его игре. В этой сборке удалены диагностический журнал и счётчики отладки.
+[Download ZIP / Скачать ZIP](https://github.com/Pianist13r/console-gyro-bridge/releases/tag/v0.6.9) · [Telegram channel / Канал](https://t.me/ConsoleGyroBridge) · [ZIP on Telegram / ZIP в Telegram](https://t.me/ConsoleGyroBridge/3) · [Support with Stars / Поддержать звёздами](https://t.me/ConsoleGyroBridge/2)
 
-## Установка
+## English
 
-1. Скачайте `Console-Gyro-Bridge-0.6.9.zip` из раздела [Releases](https://github.com/Pianist13r/console-gyro-bridge/releases/tag/v0.6.9). Внутри есть подробная инструкция `УСТАНОВКА.html`, которая открывается без интернета.
-2. Откройте SD-карту на компьютере. Для картридера полностью выключите консоль. В Hekate карту можно открыть через **Tools → USB Tools → SD Card**.
-3. При обновлении сохраните на компьютере копию каталога `atmosphere/contents/4200000000475952`. Скопируйте из ZIP папку `atmosphere` в корень SD, выбрав **объединение папок**. Если программа копирования предлагает замену всей папки, перенесите два файла по отдельности.
+Use the Nintendo Switch console’s own gyroscope for motion controls in handheld mode. In *The Legend of Zelda: Breath of the Wild*, for example, tilting the console lets you aim your bow even when your controllers have no motion sensors. The module works with controllers of any brand that the system recognizes as **Handheld**. It requires Atmosphère and a game that supports handheld motion controls. If the controller already provides motion data, the game keeps using it. Buttons and sticks work as usual.
 
-   ```text
-   atmosphere/contents/4200000000475952/exefs.nsp
-   atmosphere/contents/4200000000475952/flags/boot2.flag
-   ```
+### Install or update
 
-4. Убедитесь, что `boot2.flag` пуст. Если раньше создавали файл отключения `config/console-gyro-bridge/disabled`, удалите его для включения модуля. Завершите передачу файлов, безопасно извлеките SD и полностью перезагрузите консоль в Atmosphère.
+1. Download `Console-Gyro-Bridge-0.6.9.zip` from the links above and extract it. The ZIP includes the offline guide `INSTALL — УСТАНОВКА.html`.
+2. Open your SD card on a computer. Power off the Switch before removing the card, or use **Tools → USB Tools → SD Card** in Hekate. For an update, back up `atmosphere/contents/4200000000475952` to your computer.
+3. Copy the archive’s `atmosphere` folder to the root of the SD card and choose **merge folders**. If your file manager only offers to replace the entire folder, copy the two files listed below individually. An empty `boot2.flag` is correct.
+4. If you previously created `config/console-gyro-bridge/disabled`, remove it to enable the module. Safely eject the card, fully reboot into Atmosphère and enable motion controls in the game.
 
-## Проверка и отключение
+To check a game transition, aim the bow in Zelda, close the game from HOME and open another game with motion controls. Reopen Zelda and check that tilting the console still moves the bow after a minute. To disable the module, remove **only** its `flags/boot2.flag` listed below and reboot. To restore a previous version, copy back the module folder you saved.
 
-Включите управление движением в игре. В *The Legend of Zelda: Breath of the Wild* возьмите лук и наклоните консоль. Для проверки перехода полностью закройте Zelda через HOME, запустите другую игру с поддержкой движения, затем вернитесь в Zelda и проверьте прицел спустя минуту.
+## Русский
 
-Чтобы отключить модуль, удалите только `atmosphere/contents/4200000000475952/flags/boot2.flag` и перезагрузите консоль. Для возврата к предыдущей версии восстановите сохранённую папку модуля.
+Гироскоп самой Nintendo Switch позволяет управлять движением в портативном режиме. Например, в *The Legend of Zelda: Breath of the Wild* можно целиться из лука, наклоняя консоль, даже с контроллерами без датчиков движения. Подходят контроллеры любой марки, которые система распознаёт в режиме **Handheld**. Нужны Atmosphère и игра с поддержкой управления движением в портативном режиме. Если контроллер уже передаёт свои показания, игра продолжит их получать. Кнопки и стики работают как обычно.
 
-## Поддержать проект
+### Установка и обновление
 
-Модуль бесплатный. Чтобы поддержать разработку, откройте пост канала и нажмите платную реакцию ⭐. [Поддержать звёздами в Telegram](https://t.me/ConsoleGyroBridge/2)
+1. Скачайте `Console-Gyro-Bridge-0.6.9.zip` по ссылкам вверху и распакуйте. Внутри есть офлайн-инструкция `INSTALL — УСТАНОВКА.html`.
+2. Откройте SD-карту на компьютере. Для картридера полностью выключите консоль. В Hekate выберите **Tools → USB Tools → SD Card**. При обновлении сохраните на компьютере копию каталога `atmosphere/contents/4200000000475952`.
+3. Скопируйте из архива папку `atmosphere` в корень SD и выберите **объединение папок**. Если программа предлагает только замену папки целиком, перенесите два файла из списка ниже по отдельности. Файл `boot2.flag` должен быть пустым.
+4. Если раньше создавали файл `config/console-gyro-bridge/disabled`, удалите его для включения модуля. Безопасно извлеките карту, полностью перезагрузите консоль в Atmosphère и включите управление движением в игре.
 
-## Лицензия
+Для проверки перехода прицельтесь из лука в Zelda, закройте игру через HOME и запустите другую игру с управлением движением. Вернитесь в Zelda и через минуту проверьте, откликается ли прицел на наклон. Чтобы отключить модуль, удалите **только** его `flags/boot2.flag` из списка ниже и перезагрузите консоль. Чтобы вернуть предыдущую версию, восстановите сохранённую папку модуля.
 
-Исходники проекта и производные части sys-con распространяются под GNU GPLv3. Уведомления о компонентах включены в исходный архив. [LICENSE](LICENSE) · [UPSTREAM.md](UPSTREAM.md)
+## SD files / Файлы на SD
 
-## Сборка
+```text
+atmosphere/contents/4200000000475952/exefs.nsp
+atmosphere/contents/4200000000475952/flags/boot2.flag
+```
 
-Проверенный набор инструментов devkitPro — devkitA64 r29.2, libnx 4.12.0, switch-tools 1.13.1. В среде с Bash задать `DEVKITPRO` как путь к установленному SDK и из корня исходников выполнить `bash build.sh`. Итоговый модуль появится в `build/exefs.nsp`. Содержимое NSP — исполняемый NSO и метаданные процесса NPDM.
+## Build and test / Сборка и проверка
 
-## Проверки разработчика
+In Bash, set `DEVKITPRO` to your SDK directory and run `bash build.sh` from the source root. The build produces `build/exefs.nsp`. On Linux or WSL, `bash test.sh` runs the ASan/UBSan tests. The ARM64 tests below require a built module, Python, Unicorn and pyelftools. Keep `DEVKITPRO` set when running them.
 
-В Linux или WSL команда `bash test.sh` запускает проверки с ASan/UBSan. Для проверок ARM64 установить Python с пакетами Unicorn и pyelftools, собрать модуль, сохранить переменную `DEVKITPRO` и выполнить из того же каталога указанные команды.
+В Bash задайте `DEVKITPRO` как путь к SDK и запустите `bash build.sh` из корня исходников. Сборка создаст `build/exefs.nsp`. В Linux или WSL команда `bash test.sh` запускает проверки с ASan/UBSan. Для проверок ARM64 ниже нужны собранный модуль, Python, Unicorn и pyelftools. Оставьте переменную `DEVKITPRO` заданной.
+
+Tested toolchain / Проверенные инструменты: devkitA64 r29.2, libnx 4.12.0, switch-tools 1.13.1.
 
 ```sh
 python tests/test_handheld_elf.py
@@ -47,4 +53,6 @@ python tests/test_sensor_routes.py
 python tests/test_sensor_yield_failures.py
 ```
 
-`test_probe_handoff.py` моделирует чередование Zelda и Mario, задержку возврата памяти системой и отказ при регистрации. Проверка считывает разнонаправленные изменения трёх осей из игрового буфера. Аппаратный отклик прицела проверяют на самой консоли.
+## License / Лицензия
+
+The project and its sys-con derivatives are distributed under GNU GPLv3. Исходники проекта и производные части sys-con распространяются под GNU GPLv3. [License / Лицензия](LICENSE) · [Third-party notices / Сторонние компоненты](UPSTREAM.md)

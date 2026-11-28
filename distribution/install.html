@@ -1,33 +1,57 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Console Gyro Bridge 0.6.9 · Установка</title>
+<title>Console Gyro Bridge 0.6.9 · Installation / Установка</title>
 <style>
 *{box-sizing:border-box}html{background:#f4f5f1;color:#19231e}
 body{max-width:46rem;margin:0 auto;padding:2rem 1.25rem 3rem;font:1rem/1.55 Inter,"Segoe UI",Arial,sans-serif}
 h1{margin:0;font-size:clamp(1.9rem,6vw,3rem);line-height:1.08}h1 small{font-size:.46em;color:#4e6357;white-space:nowrap}
 h2{font-size:1.25rem;margin:1.8em 0 .4em}p{margin:.55em 0 1em}li{padding-left:.25em;margin:.6em 0}ol{padding-left:1.4em}
 code{font: .9em "Cascadia Mono",Consolas,monospace;background:#e6ebe5;border-radius:.25em;padding:.1em .25em;overflow-wrap:anywhere}
-a{color:#824017;overflow-wrap:anywhere}a.support{display:inline-block;background:#8b390a;color:#fff;padding:.65em 1em;border-radius:.45em;font-weight:700;text-decoration:none}
+a{color:#824017;overflow-wrap:anywhere}nav{margin:1em 0}section{margin-top:2rem;padding-top:.5em;border-top:1px solid #b9c7bb}
 a:focus-visible{outline:3px solid #006f68;outline-offset:3px}hr{border:0;border-top:1px solid #b9c7bb;margin:2rem 0 1rem}
 </style>
-<main>
+</head>
+<body><main>
 <h1>Console Gyro Bridge <small>0.6.9</small></h1>
+<nav aria-label="Language / Язык"><a href="#en" lang="en">English</a> · <a href="#ru" lang="ru">Русский</a></nav>
+<section id="en" lang="en">
+<h2>Installation</h2>
+<p>Use the Nintendo Switch OLED’s built-in gyro to aim or steer by tilting the console. You need Atmosphère and a game that supports motion controls. The module works with any controller brand the Switch recognizes in handheld mode. If the controller supplies motion data of its own, the game continues to receive it.</p>
+<p><a href="https://t.me/ConsoleGyroBridge">Project channel on Telegram</a> · <a href="https://t.me/ConsoleGyroBridge/3">Free download</a></p>
+<p data-support>To support development, open the <a href="https://t.me/ConsoleGyroBridge/2">support post</a> and leave a paid ⭐ Star reaction.</p>
+<h3>Install or update</h3>
+<ol>
+<li>Unzip the release on a computer. Power the console off before putting its SD card in a card reader, or use <strong>Hekate → Tools → USB Tools → SD Card</strong>. If you already use MTP or FTP, you can transfer the files that way.</li>
+<li>If updating, back up <code>atmosphere/contents/4200000000475952</code> to your computer. Copy the archive’s <code>atmosphere</code> folder to the root of the SD card and choose <strong>merge folders</strong>. If your software only offers to replace the whole folder, copy the two files individually, creating their parent folders if needed.</li>
+<li>Check both paths from the SD root.<br><code>atmosphere/contents/4200000000475952/exefs.nsp</code><br><code>atmosphere/contents/4200000000475952/flags/boot2.flag</code><br>The flag is an empty file. If you previously created <code>config/console-gyro-bridge/disabled</code>, remove that marker to enable the module.</li>
+<li>Finish the transfer, safely eject the SD volume and fully reboot into Atmosphère.</li>
+</ol>
+<h3>Check it in a game</h3>
+<p>Enable motion controls in the game. In <i>The Legend of Zelda: Breath of the Wild</i>, draw the bow and tilt the console. To check switching games, close Zelda from HOME, try motion in <i>Super Mario Galaxy 2</i>, then close Mario and reopen Zelda. Aim with the bow again, including after a minute of play.</p>
+<h3>Disable or roll back</h3>
+<p>Remove <code>atmosphere/contents/4200000000475952/flags/boot2.flag</code> and reboot. To restore a previous version, copy back the module folder you saved and reboot. You can leave logs from older versions on the card.</p>
+<p>The source and third-party notices are in <code>Source.zip</code>. The project license is in <code>LICENSE.txt</code>.</p>
+</section>
+<section id="ru" lang="ru">
+<h2>Установка</h2>
 <p>Бесплатный модуль для Nintendo Switch OLED с Atmosphère. В портативном режиме можно целиться и управлять движением, наклоняя саму консоль, даже если у контроллеров нет гироскопа. Подойдут контроллеры любой марки, которые Switch распознаёт в портативном режиме. Для работы нужна игра с поддержкой управления движением.</p>
-{{SUPPORT_TOP}}
-<h2>Установка и обновление</h2>
+<p><a href="https://t.me/ConsoleGyroBridge">Канал проекта в Telegram</a> · <a href="https://t.me/ConsoleGyroBridge/3">Скачать бесплатно</a></p>
+<p data-support>Чтобы поддержать разработку, откройте <a href="https://t.me/ConsoleGyroBridge/2">пост поддержки</a> и нажмите платную реакцию ⭐.</p>
+<h3>Установка и обновление</h3>
 <ol>
 <li>Распакуйте ZIP на компьютере. Откройте SD через картридер при полностью выключенной консоли или через <strong>Hekate → Tools → USB Tools → SD Card</strong>. Если у вас уже настроена передача по FTP или MTP, можно использовать её для копирования файлов на SD.</li>
 <li>Если обновляете модуль, сохраните на компьютере копию его папки <code>atmosphere/contents/4200000000475952</code>. Скопируйте из архива только папку <code>atmosphere</code> в корень SD и выберите <strong>объединение папок</strong>. Если программа предлагает только замену всей папки, скопируйте два файла по путям ниже, создав недостающие папки.</li>
 <li>Проверьте оба файла от корня SD.<br><code>atmosphere/contents/4200000000475952/exefs.nsp</code><br><code>atmosphere/contents/4200000000475952/flags/boot2.flag</code><br>Второй файл должен быть пустым. Если ранее отключали модуль файлом <code>config/console-gyro-bridge/disabled</code>, удалите этот маркер для включения.</li>
 <li>Завершите передачу файлов, безопасно извлеките том и полностью перезагрузите консоль в Atmosphère. Если используете Hekate, выберите привычный пункт загрузки Atmosphère.</li>
 </ol>
-<h2>Проверка в игре</h2>
+<h3>Проверка в игре</h3>
 <p>Включите управление движением в настройках игры. В Zelda: Breath of the Wild возьмите лук и наклоните консоль. Для проверки смены игр полностью закройте Zelda через HOME, откройте Super Mario Galaxy 2, проверьте движение, закройте Mario и снова проверьте лук в Zelda, в том числе спустя минуту.</p>
-<h2>Как отключить</h2>
+<h3>Как отключить</h3>
 <p>Удалите только <code>atmosphere/contents/4200000000475952/flags/boot2.flag</code> и перезагрузитесь в Atmosphère. Для отката верните сохранённую папку модуля и снова перезагрузитесь. Журналы прежних версий можно оставить на карте.</p>
 <hr>
 <p>Исходники и лицензии входят в <code>Source.zip</code>. Текст лицензии проекта — в файле <code>LICENSE.txt</code>.</p>
-{{SUPPORT_BOTTOM}}
-</main></html>
+</section>
+</main></body></html>
