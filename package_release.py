@@ -10,8 +10,8 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 MODULE = "atmosphere/contents/4200000000475952/"
-VERSION = "0.6.10"
-SUPPORT_URL = "https://t.me/ConsoleGyroBridge/2"
+VERSION = "0.6.10-r2"
+SUPPORT_URL = "https://www.donationalerts.com/r/pianist13r"
 
 
 def zip_bytes(entries):
@@ -26,15 +26,11 @@ def zip_bytes(entries):
 
 def donation_page(url):
     parts = urlsplit(url)
-    post = re.fullmatch(r"/(?:s/)?([A-Za-z][A-Za-z0-9_]*)/([1-9][0-9]*)/?", parts.path)
-    routes = {"a", "c", "k", "m", "s", "z", "addemoji", "addlist", "addstickers", "addstyle",
-              "addtheme", "auction", "auth", "boost", "call", "confirmphone", "contact", "giftcode",
-              "invoice", "iv", "joinchat", "login", "nft", "proxy", "setlanguage", "share", "socks", "web", "www"}
-    if (parts.scheme != "https" or parts.netloc.lower() not in {"t.me", "telegram.me"} or
-            not post or post[1].lower() in routes or parts.query not in ("", "single") or parts.fragment or
+    if (parts.scheme != "https" or parts.netloc.lower() not in {"www.donationalerts.com", "donationalerts.com"} or
+            not re.fullmatch(r"/r/[A-Za-z0-9_-]+/?", parts.path) or parts.query or parts.fragment or
             any(char.isspace() or ord(char) < 32 for char in url)):
-        raise ValueError("Copy the public Telegram channel post link, https://t.me/<channel>/<post>.")
-    return f"https://t.me/{post[1]}/{post[2]}"
+        raise ValueError("Use the public DonationAlerts page, https://www.donationalerts.com/r/<name>.")
+    return "https://www.donationalerts.com" + parts.path.rstrip("/")
 
 
 def make_package(out_dir, url=None):
@@ -50,7 +46,7 @@ def make_package(out_dir, url=None):
     if url:
         url = donation_page(url)
         guide = guide.replace(SUPPORT_URL, escape(url, quote=True))
-        entries["Support — Поддержать (Telegram Stars).url"] = (
+        entries["Support — Поддержать (DonationAlerts).url"] = (
             "[InternetShortcut]\r\nURL=" + url + "\r\n").encode("utf-8")
     else:
         guide = re.sub(r"<p data-support>[^\n]*</p>\n", "", guide)
@@ -76,7 +72,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     choice = parser.add_mutually_exclusive_group(required=True)
-    choice.add_argument("--donation-url", help="Public Telegram post with paid Star reactions enabled.")
+    choice.add_argument("--donation-url", help="Public DonationAlerts page for this project.")
     choice.add_argument("--preview", action="store_true",
                         help="Create a local installation preview without donation links.")
     args = parser.parse_args()
