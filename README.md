@@ -49,6 +49,7 @@ Tested toolchain / Проверенные инструменты: devkitA64 r29.
 python tests/test_handheld_elf.py
 python tests/test_probe_handoff.py
 python tests/test_botw_last_session.py
+python tests/test_idle_input.py
 python tests/test_sensor_routes.py
 python tests/test_sensor_yield_failures.py
 ```

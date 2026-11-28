@@ -34,7 +34,7 @@ private:
     Result status_=0;
     int sensor_slot_=-1;
     bool retired_=false;
-    bool requested_=false, at_rest_=true;
+    bool requested_=false, motion_active_=false, at_rest_=true;
     bool initialized_=false, started_=false, owned_lifo_=false, connected_=false;
     u64 retry_ns_=0, sequence_=0, requested_ns_=0, last_connected_input_ns_=0;
     bool botw_compat_=false, game_registered_=false;

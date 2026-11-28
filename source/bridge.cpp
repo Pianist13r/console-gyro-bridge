@@ -99,7 +99,12 @@ void mirror_view(const HidSharedMemory *real,bool keep_motion=false) {
         // with stable guards and republished through its own tail, including touch/buttons.
         gyro::mirror(dest+cursor,source+cursor,r.offset-cursor);
         if(!keep_motion || r.offset!=MotionOffset) {
-            gyro::mirror_ring(dest+r.offset,source+r.offset,r,ring_scratch,sizeof(ring_scratch));
+            const auto &from=*reinterpret_cast<const HidCommonLifoHeader *>(source+r.offset);
+            const auto &to=*reinterpret_cast<const HidCommonLifoHeader *>(dest+r.offset);
+            // Most HID devices are absent. An already mirrored empty ring needs
+            // no snapshot. Always process the first sample and transitions to empty.
+            if (__atomic_load_n(&from.count,__ATOMIC_ACQUIRE) || to.count || to.buffer_count!=r.capacity)
+                gyro::mirror_ring(dest+r.offset,source+r.offset,r,ring_scratch,sizeof(ring_scratch));
         }
         cursor=r.offset+r.size;
     }
@@ -396,15 +401,20 @@ void HidSharedMemoryEntry::Tick() {
     const auto *real=static_cast<const HidSharedMemory *>(shmemGetAddr(&real_));
     const bool handheld_active=active_handheld(real,now,last_connected_input_ns_);
     if (!requested_ || !handheld_active) {
-        PauseSensor();
-        if (owned_lifo_) gyro::empty(motion_lifo());
-        owned_lifo_=connected_=false;
-        native_={};
-        motion_.suspend();
+        // Leave sampling once per transition. A rejected native start can have
+        // started the fallback in command 66 before its first worker tick.
+        if (motion_active_ || started_) {
+            PauseSensor();
+            if (owned_lifo_) gyro::empty(motion_lifo());
+            owned_lifo_=connected_=motion_active_=false;
+            native_={};
+            motion_.suspend();
+        }
         mirror_view(real);
         return;
     }
 
+    motion_active_=true;
     gyro::Output output{};
     const auto &handheld=real->npad.entries[8].internal_state.handheld_six_axis_sensor_lifo;
     const bool advanced=read_latest(handheld,output) && native_.observe(output,now);
