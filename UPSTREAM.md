@@ -15,3 +15,5 @@ Payload interpretation is based on a seven-stage OLED capture, not on undocument
 Console Gyro Bridge 0.6.9, modified November 28, 2026. This version includes the sensor handoff fix and removes the runtime diagnostics.
 
 The executable links the devkitA64 newlib runtime. Its upstream notices are in `distribution/COPYING.NEWLIB` (source: https://sourceware.org/newlib/COPYING.NEWLIB).
+
+Console Gyro Bridge 0.6.10 reduces work on idle input buffers and preserves the input polling cadence.

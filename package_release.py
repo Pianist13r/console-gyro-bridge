@@ -10,7 +10,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parent
 MODULE = "atmosphere/contents/4200000000475952/"
-VERSION = "0.6.9"
+VERSION = "0.6.10"
 SUPPORT_URL = "https://t.me/ConsoleGyroBridge/2"
 
 

@@ -1,16 +1,18 @@
-# Console Gyro Bridge 0.6.9
+# Console Gyro Bridge 0.6.10
 
 [English](#english) · [Русский](#русский)
 
-[Download ZIP / Скачать ZIP](https://github.com/Pianist13r/console-gyro-bridge/releases/tag/v0.6.9) · [Telegram channel / Канал](https://t.me/ConsoleGyroBridge) · [ZIP on Telegram / ZIP в Telegram](https://t.me/ConsoleGyroBridge/3) · [Support with Stars / Поддержать звёздами](https://t.me/ConsoleGyroBridge/2)
+[Download ZIP / Скачать ZIP](https://github.com/Pianist13r/console-gyro-bridge/releases/tag/v0.6.10) · [Telegram channel / Канал](https://t.me/ConsoleGyroBridge) · [ZIP on Telegram / ZIP в Telegram](https://t.me/ConsoleGyroBridge/3) · [Support with Stars / Поддержать звёздами](https://t.me/ConsoleGyroBridge/2)
 
 ## English
 
 Use the Nintendo Switch console’s own gyroscope for motion controls in handheld mode. In *The Legend of Zelda: Breath of the Wild*, for example, tilting the console lets you aim your bow even when your controllers have no motion sensors. The module works with controllers of any brand that the system recognizes as **Handheld**. It requires Atmosphère and a game that supports handheld motion controls. If the controller already provides motion data, the game keeps using it. Buttons and sticks work as usual.
 
+In 0.6.10 the module skips repeated gyro resets and empty input buffers while the game is using buttons alone. Buttons and sticks keep their usual update rate.
+
 ### Install or update
 
-1. Download `Console-Gyro-Bridge-0.6.9.zip` from the links above and extract it. The ZIP includes the offline guide `INSTALL — УСТАНОВКА.html`.
+1. Download `Console-Gyro-Bridge-0.6.10.zip` from the links above and extract it. The ZIP includes the offline guide `INSTALL — УСТАНОВКА.html`.
 2. Open your SD card on a computer. Power off the Switch before removing the card, or use **Tools → USB Tools → SD Card** in Hekate. For an update, back up `atmosphere/contents/4200000000475952` to your computer.
 3. Copy the archive’s `atmosphere` folder to the root of the SD card and choose **merge folders**. If your file manager only offers to replace the entire folder, copy the two files listed below individually. An empty `boot2.flag` is correct.
 4. If you previously created `config/console-gyro-bridge/disabled`, remove it to enable the module. Safely eject the card, fully reboot into Atmosphère and enable motion controls in the game.
@@ -21,9 +23,11 @@ To check a game transition, aim the bow in Zelda, close the game from HOME and o
 
 Гироскоп самой Nintendo Switch позволяет управлять движением в портативном режиме. Например, в *The Legend of Zelda: Breath of the Wild* можно целиться из лука, наклоняя консоль, даже с контроллерами без датчиков движения. Подходят контроллеры любой марки, которые система распознаёт в режиме **Handheld**. Нужны Atmosphère и игра с поддержкой управления движением в портативном режиме. Если контроллер уже передаёт свои показания, игра продолжит их получать. Кнопки и стики работают как обычно.
 
+В версии 0.6.10, пока игра использует только обычный ввод, модуль пропускает повторные сбросы гироскопа и уже пустые буферы. Частота обновления кнопок и стиков сохраняется.
+
 ### Установка и обновление
 
-1. Скачайте `Console-Gyro-Bridge-0.6.9.zip` по ссылкам вверху и распакуйте. Внутри есть офлайн-инструкция `INSTALL — УСТАНОВКА.html`.
+1. Скачайте `Console-Gyro-Bridge-0.6.10.zip` по ссылкам вверху и распакуйте. Внутри есть офлайн-инструкция `INSTALL — УСТАНОВКА.html`.
 2. Откройте SD-карту на компьютере. Для картридера полностью выключите консоль. В Hekate выберите **Tools → USB Tools → SD Card**. При обновлении сохраните на компьютере копию каталога `atmosphere/contents/4200000000475952`.
 3. Скопируйте из архива папку `atmosphere` в корень SD и выберите **объединение папок**. Если программа предлагает только замену папки целиком, перенесите два файла из списка ниже по отдельности. Файл `boot2.flag` должен быть пустым.
 4. Если раньше создавали файл `config/console-gyro-bridge/disabled`, удалите его для включения модуля. Безопасно извлеките карту, полностью перезагрузите консоль в Atmosphère и включите управление движением в игре.
